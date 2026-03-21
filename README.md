@@ -23,7 +23,7 @@ Standard system service calls:
 ```bash
 sudo systemctl status optiplex-fan
 journalctl -u optiplex-fan -f
-
+```
 
 
 ## dell-bios-fan-control
