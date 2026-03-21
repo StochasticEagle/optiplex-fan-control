@@ -28,28 +28,17 @@ journalctl -u optiplex-fan -f
 
 ## dell-bios-fan-control
 
-This is used to switch between the Daemon and standard BIOS control. Allows fan control by bios or i8kctl utils.
-
+This is used to switch between the Daemon and standard BIOS control. Allows fan control by bios or i8kctl utils.<br>
+This, and only this, program is under the GPLv2 license.  See `dell-bios-fan-control.c` for more info.
 Credit to: Tom TomFreudenberg and Carlos Alberto Lopez Perez 
 
-https://github.com/TomFreudenberg/dell-bios-fan-control 
-
+https://github.com/TomFreudenberg/dell-bios-fan-control <br>
 https://github.com/clopez/dellfan
 
 ### Usage
 
-To enable SMBIOS control:
+This program is included and used by the `optiplex-fan.service` automatically and is not intended to be manually called.
 
-```dell-bios-fan-control 1```
-
-To disable SMBIOS control:
-
-```dell-bios-fan-control 0 ```
-
-After disabling SMBIOS control of fans you can set fan speed by i8kctl:
-
-```i8kctl fan 1 1```
-  
 
 ## Caveats
 
