@@ -33,28 +33,22 @@ This is used to switch between the Daemon and standard BIOS control. Allows fan 
 Credit to: Tom TomFreudenberg and Carlos Alberto Lopez Perez 
 
 https://github.com/TomFreudenberg/dell-bios-fan-control 
+
 https://github.com/clopez/dellfan
 
 ### Usage
 
 To enable SMBIOS control:
 
-<pre>
-dell-bios-fan-control 1
-</pre>
+```dell-bios-fan-control 1```
 
 To disable SMBIOS control:
 
-<pre>
-dell-bios-fan-control 0
-</pre>
+```dell-bios-fan-control 0 ```
 
 After disabling SMBIOS control of fans you can set fan speed by i8kctl:
 
-<pre>
-i8kctl fan 1 1
-</pre>
-
+```i8kctl fan 1 1```
   
 
 ## Caveats
@@ -63,6 +57,6 @@ i8kctl fan 1 1
 
 * This tool allows to enable or disable bios control of fans to use i8kmon instead
 
-* Driver Dependency: Requires the dell-smm-hwmon kernel module to be loaded.
+* Driver Dependency: Requires the `dell-smm-hwmon` kernel module to be loaded.
 
-* KDE Power Management: On some distros, KDE may override thermal profiles. Use the included optiplex-kde-fix tool if throttling occurs, or disable automatic idle power save (which sticks the PC into permanent powersave).
+* KDE Power Management: On some distros, KDE may override thermal profiles. Disable automatic idle power save (which sticks the PC into permanent powersave).  In KDE Plasma 6 this can be done in `System Settings` -> `Power Management` -> `Other Settings` -> `Switch to power profile`: set to `Leave unchanged`.
