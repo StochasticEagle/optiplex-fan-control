@@ -89,7 +89,7 @@ int main() {
     long temp_raw;
     int t_cur, pwm;
 
-    /* Default values matching your optiplex-fan-config */
+    /* Default values */
     int t_min = 40, t_max = 80, p_min = 40, p_max = 255, interval = 2;
 
     /* Load Config from flat file */
@@ -143,11 +143,21 @@ int main() {
         t_cur = (int)(temp_raw / 1000);
 
         /* Calculate Linear PWM */
-        if (t_cur <= t_min) {
+        if (t_max <= t_min)
+        {
+            t_max = t_min + 1;
+        }
+            
+        if (t_cur <= t_min)
+        {
             pwm = p_min;
-        } else if (t_cur >= t_max) {
+        }
+        else if (t_cur >= t_max)
+        {
             pwm = p_max;
-        } else {
+        }
+        else
+        {
             pwm = p_min + (t_cur - t_min) * (p_max - p_min) / (t_max - t_min);
         }
 
