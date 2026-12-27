@@ -42,6 +42,7 @@ journalctl -u optiplex-fan -f
 #    INTERVAL  Temperature polling interval in seconds: 1 to 30 (default: 2)
 # Logging temperature data:
 #    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
+#
 # Invalid values are automatically corrected to safe defaults.
 #--------------------------------------------------
 
