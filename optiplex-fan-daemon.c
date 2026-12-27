@@ -239,7 +239,7 @@ int main()
     }
 
     /* Validate config file values */
-    if ((t_min < 0) || (t_min > 105))
+    if ((t_min < 0) || (t_min >= 105))
     {
         t_min = 40;
         fprintf(stderr, "Warning: Check %s.  T_MIN out of range, using default T_MIN of 40 °C.\n", CONFIG_PATH);
