@@ -1,6 +1,6 @@
 # OptiPlex Fan Control Service
 
-#### A userspace utility for controlling Dell OptiPlex CPU fans based on temperature
+#### A utility for controlling Dell OptiPlex CPU fans based on temperature
 
 **The Hardware Problem:** Dell OptiPlex BIOS often uses a "step-function" fan curve that remains silent until thermal throttling occurs, possibly never reaching full speed, or jumps to 100% RPM instantly even under no load.
 
