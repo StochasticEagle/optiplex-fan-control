@@ -172,7 +172,7 @@ int main() {
         fprintf(stderr, "Warning: Check %s. CONTROL_MODE must be 0 or 1; using default CONTROL_MODE of 0.\n", CONFIG_PATH);
     }
 
-    if ((gamma < 10) || (gamma > 30))
+    if ((gamma < 10) || (gamma > 40))
     {
         gamma = 22;
         fprintf(stderr, "Warning: Check %s.  GAMMA out of range, using default GAMMA of 22.\n", CONFIG_PATH);
