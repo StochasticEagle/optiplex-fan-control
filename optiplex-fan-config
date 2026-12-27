@@ -1,3 +1,19 @@
+# Dell OptiPlex Fan Control Configuration
+#
+# Temperature settings (degrees Celsius):
+#    T_MIN     Minimum temperature: 0 to 105 (default: 40)
+#    T_MAX     Maximum temperature: T_MIN+1 to 105 (default: 80)
+# Fan PWM settings (0-255, 255 = 100%):
+#    P_MIN     Minimum fan speed: 0 to 255 (default: 40)
+#    P_MAX     Maximum fan speed: P_MIN to 255 (default: 255)
+#
+#    P_MIN below a certain value may not turn the fan. Verify with your fan.
+# Monitoring interval:
+#    INTERVAL  Temperature polling interval in seconds: 1 to 30 (default: 2)
+#
+# Invalid values are automatically corrected to safe defaults.
+#--------------------------------------------------
+
 T_MIN=40
 T_MAX=80
 P_MIN=40
