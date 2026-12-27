@@ -32,7 +32,7 @@ Settings are migrated upon installation and defaults used for new settings.
 Example config file below
 
 ```bash
-# Dell OptiPlex Fan Control Configuration -----------------------------------
+# Dell OptiPlex Fan Control Configuration ------------------------------------
 #
 # Temperature settings (degrees Celsius):
 #    T_MIN     Minimum temperature: 0 to 105 (default: 40)
@@ -51,7 +51,7 @@ Example config file below
 #    GAMMA           Value for curvature: 10 to 40 (default: 22)
 #
 # Invalid values are automatically corrected to safe defaults.
-#----------------------------------------------------------------------------
+#-----------------------------------------------------------------------------
 
 T_MIN=40
 T_MAX=80
