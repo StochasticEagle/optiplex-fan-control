@@ -93,7 +93,7 @@ int main() {
 
     /* Default values */
     int t_min = 40, t_max = 80, p_min = 40, p_max = 255, interval = 2, logging = 0, control_mode = 0, gamma = 22;
-    float gval = gamma/10.0;
+    double gval;
 
     /* Load Config from flat file */
     fp = fopen(CONFIG_PATH, "r");
@@ -177,10 +177,9 @@ int main() {
         gamma = 22;
         fprintf(stderr, "Warning: Check %s.  GAMMA out of range, using default GAMMA of 22.\n", CONFIG_PATH);
     }
-    else
-    {
-        gval = gamma/10.0;
-    }
+    
+    gval = gamma/10.0;
+
     
 
     /* Find the Package Temp */
@@ -238,8 +237,8 @@ int main() {
             else
             {
                 /* Calculate Curved PWM */
-                pwm = (p_max - p_min) * pow( ((double)(t_cur - t_min) / (t_max - t_min)), gval));
-                pwm = p_min + (int)(round(pwm));
+                pwm_delta = (int)(round( (p_max - p_min) * pow( ((double)(t_cur - t_min) / (t_max - t_min)), gval) ));
+                pwm = p_min + pwm_delta;
             }
         }
 
