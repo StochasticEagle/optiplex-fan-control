@@ -12,11 +12,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/io.h>
 #include <unistd.h>
 #include <math.h>
 
-/* Matches the flat-file location defined in your PKGBUILD */
+/* Matches the file location defined in PKGBUILD */
 #define CONFIG_PATH "/etc/optiplex-fan-config"
+#define DISABLE_DELL_SMBIOS 0x34A3    /* See README.md */
+#define ENABLE_DELL_SMBIOS  0x35A3    /* See README.md */
+
+typedef struct dell_smm_registers {
+    unsigned int eax;
+    unsigned int ebx;
+    unsigned int ecx;
+    unsigned int edx;
+    unsigned int esi;
+    unsigned int edi;
+} __attribute__ ((packed)) dell_smm_registers_t; 
+_Static_assert(sizeof(dell_smm_registers_t) == 24, "Unexpected SMM register struct size");
+
 
 /* Robustly find the hwmon directory for a specific driver name */
 char* find_hwmon_by_name(const char* name) {
