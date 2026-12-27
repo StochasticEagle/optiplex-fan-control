@@ -21,13 +21,9 @@
 #define DISABLE_DELL_SMBIOS 0x34A3    /* See README.md */
 #define ENABLE_DELL_SMBIOS  0x35A3    /* See README.md */
 
-typedef struct dell_smm_registers {
-    unsigned int eax;
-    unsigned int ebx;
-    unsigned int ecx;
-    unsigned int edx;
-    unsigned int esi;
-    unsigned int edi;
+typedef struct dell_smm_registers
+{
+    unsigned int eax, ebx, ecx, edx, esi, edi;
 } __attribute__ ((packed)) dell_smm_registers_t; 
 _Static_assert(sizeof(dell_smm_registers_t) == 24, "Unexpected SMM register struct size");
 
