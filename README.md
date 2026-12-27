@@ -92,7 +92,7 @@ https://brouille.tuxfamily.org/junk/fan.c <br>
 https://github.com/clopez/dellfan <br>
 https://github.com/TomFreudenberg/dell-bios-fan-control <br>
 https://github.com/vitorafsr/i8kutils <br>
-
+<br><br>
 
 | Command | Function | Arguments / Notes |
 |---|---|---|
