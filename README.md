@@ -13,7 +13,7 @@ Daemon and package code written with the grateful assistance of Gemini and ChatG
 * **Journal Integration:** Logging to `journalctl` for service errors.
 * **Journal Integration:** Optional real-time logging to `journalctl` for monitoring thermal performance.
 * **Linear Ramping:** Smooth PWM transitions to eliminate "fan chirping."
-* **PID Control:** Proportional-integral-derivative control option, balances noise and temperature.
+* **Curved Ramping:** Balanced control option for noise and temperature.
 
 ### Usage
 The program installs as a systemd service and runs automatically on boot.
