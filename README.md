@@ -32,26 +32,29 @@ Settings are migrated upon installation and defaults used for new settings.
 Example config file below
 
 ```bash
-# Dell OptiPlex Fan Control Configuration ------------------------------------
+# Dell OptiPlex Fan Control Configuration -------------------------------------
 #
 # Temperature settings (degrees Celsius):
 #    T_MIN     Minimum temperature: 0 to 105 (default: 40)
 #    T_MAX     Maximum temperature: T_MIN+1 to 105 (default: 80)
+#
 # Fan PWM settings (0-255, 255 = 100%):
 #    P_MIN     Minimum fan speed: 0 to 255 (default: 40)
 #    P_MAX     Maximum fan speed: P_MIN to 255 (default: 255)
-#
 #    P_MIN below a certain value may not turn the fan. Verify with your fan.
+#
 # Monitoring interval:
 #    INTERVAL  Temperature polling interval in seconds: 1 to 30 (default: 2)
+#
 # Logging temperature data:
 #    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
+#
 # Control Mode Settings:
 #    CONTROL_MODE    Boolean value: 0 for linear, 1 for curved.
 #    GAMMA           Value for curvature: 10 to 40 (default: 22)
 #
 # Invalid values are automatically corrected to safe defaults.
-#-----------------------------------------------------------------------------
+#------------------------------------------------------------------------------
 
 T_MIN=40
 T_MAX=80
