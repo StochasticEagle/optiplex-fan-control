@@ -112,22 +112,43 @@ int dell_smcontrol(const uint32_t smm_cmd)
         fprintf(stderr, "ERROR: ioperm failed.  Verify running with root privileges.\n");
         exit(EXIT_FAILURE);
     }
+
+    #if defined(__i386__)
+    asm volatile("xorl %%ebx,%%ebx\n\t"
+                 "xorl %%ecx,%%ecx\n\t"
+                 "xorl %%edx,%%edx\n\t"
+                 "xorl %%esi,%%esi\n\t"
+                 "xorl %%edi,%%edi\n\t"
+                 "out %%al,$0xb2\n\t"
+                 "out %%al,$0x84\n\t"
+                 "movw %%ax, %2\n\t"
+                 "movl %%eax, %1\n\t"
+                 "pushfl\n\t"
+                 "popl %%eax\n\t"
+                 "andl $1,%%eax\n"
+                 : "=a"(retval), "=r"(eax_result), "=m"(ax_result)
+                 : "0"(smm_cmd)
+                 : "%ebx", "%ecx", "%edx", "%esi", "%edi");
     
-asm volatile("xorl %%ebx,%%ebx\n\t"
-             "xorl %%ecx,%%ecx\n\t"
-             "xorl %%edx,%%edx\n\t"
-             "xorl %%esi,%%esi\n\t"
-             "xorl %%edi,%%edi\n\t"
-             "out %%al,$0xb2\n\t"
-             "out %%al,$0x84\n\t"
-             "movw %%ax, %2\n\t"
-             "movl %%eax, %1\n\t"
-             "pushfq\n\t"
-             "popq %%rax\n\t"
-             "andl $1,%%eax\n"
-             : "=a"(retval), "=r"(eax_result), "=m"(ax_result)
-             : "0"(smm_cmd)
-             : "%ebx", "%ecx", "%edx", "%esi", "%edi");
+    #elif defined(__x86_64__)
+    asm volatile("xorl %%ebx,%%ebx\n\t"
+                 "xorl %%ecx,%%ecx\n\t"
+                 "xorl %%edx,%%edx\n\t"
+                 "xorl %%esi,%%esi\n\t"
+                 "xorl %%edi,%%edi\n\t"
+                 "out %%al,$0xb2\n\t"
+                 "out %%al,$0x84\n\t"
+                 "movw %%ax, %2\n\t"
+                 "movl %%eax, %1\n\t"
+                 "pushfq\n\t"
+                 "popq %%rax\n\t"
+                 "andl $1,%%eax\n"
+                 : "=a"(retval), "=r"(eax_result), "=m"(ax_result)
+                 : "0"(smm_cmd)
+                 : "%ebx", "%ecx", "%edx", "%esi", "%edi");
+    #else
+        #error "Unsupported architecture!"
+    #endif
 
     /* Release I/O permissions for the Dell SMM ports */
     ioperm(0x84, 4, 0);
