@@ -1,21 +1,19 @@
 #!/usr/bin/make -f
 
-CC ?= gcc
-CFLAGS ?= -Os -Wall -Wextra
-LDFLAGS ?=
+CC = gcc
+CFLAGS ?= -Os -Wall -Wextra -ffunction-sections -fdata-sections -fno-asynchronous-unwind-tables -fno-unwind-tables
+LDFLAGS ?= -Wl,--gc-sections
+LDLIBS += -lm
 
-all: dell-bios-fan-control optiplex-fan-daemon
-
-dell-bios-fan-control: dell-bios-fan-control.c
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
+all: optiplex-fan-daemon
 
 optiplex-fan-daemon: optiplex-fan-daemon.c
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
 
 strip:
-	strip --strip-all dell-bios-fan-control optiplex-fan-daemon
+	strip --strip-all optiplex-fan-daemon
 
 clean:
-	rm -f dell-bios-fan-control optiplex-fan-daemon
+	rm -f optiplex-fan-daemon
 
 .PHONY: all clean strip

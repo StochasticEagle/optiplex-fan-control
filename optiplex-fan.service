@@ -1,18 +1,12 @@
 [Unit]
-Description=OptiPlex Linear Fan Control Daemon
+Description=OptiPlex Fan Control Daemon
 After=lm_sensors.service
 
 [Service]
 Type=simple
 
-# Disable Dell BIOS fan control before starting the daemon
-ExecStartPre=/usr/bin/dell-bios-fan-control 0
-
-# Start the linear fan control daemon
+# Start the fan control daemon
 ExecStart=/usr/bin/optiplex-fan-daemon
-
-# Re-enable Dell BIOS fan control if the service stops
-ExecStopPost=/usr/bin/dell-bios-fan-control 1
 
 Restart=always
 
