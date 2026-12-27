@@ -1,8 +1,8 @@
 #!/usr/bin/make -f
 
 CC ?= gcc
-CFLAGS ?= -Os -Wall -Wextra
-LDFLAGS ?=
+CFLAGS ?= -Os -Wall -Wextra -ffunction-sections -fdata-sections -fno-asynchronous-unwind-tables -fno-unwind-tables
+LDFLAGS ?= -Wl,--gc-sections
 
 all: dell-bios-fan-control optiplex-fan-daemon
 
