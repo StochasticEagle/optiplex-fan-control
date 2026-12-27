@@ -6,7 +6,7 @@
 
 **The Software Fix:** This package provides a compiled C daemon that implements a smooth, linear ramp based on real-time CPU Package temperatures. It includes a bypass tool to disable onboard Dell BIOS fan management during operation and restores it gracefully on shutdown via systemd.
 
-Daemon and package code written with the grateful assistance of Gemini.
+Daemon and package code written with the grateful assistance of Gemini and ChatGPT.
 
 ### Key Features
 * **Auto-Discovery:** Automatically locates `coretemp` and `dell_smm` sensors by hardware label, making it resistant to kernel load-order changes.
@@ -57,7 +57,16 @@ LOGGING=0
 
 * KDE Power Management: On some distros, KDE may override thermal profiles. Disable automatic idle power save (which sticks the PC into permanent powersave).  In KDE Plasma 6 this can be done in `System Settings` -> `Power Management` -> `Other Settings` -> `Switch to power profile`: set to `Leave unchanged`.
 * i8kctl can conflict with this program, remove it prior to installing or running.
-  
+
+
+## Building
+For an optimized production build:
+
+```bash
+make clean
+make CFLAGS="-Os -Wall -Wextra -ffunction-sections -fdata-sections" LDFLAGS="-Wl,--gc-sections"
+make strip
+```
 
 ## dell-bios-fan-control
 
