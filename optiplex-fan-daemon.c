@@ -167,7 +167,7 @@ int dell_smcontrol(const uint32_t smm_cmd)
     ioperm(0x84, 4, 0);
     ioperm(0xB2, 4, 0);
     
-    if ((uint16_t)eax_result == 0xffff || eax_result == smm_cmd || retval != 0)
+    if (ax_result == 0xffff || eax_result == smm_cmd || retval != 0)
     {
         return 1;
     }
