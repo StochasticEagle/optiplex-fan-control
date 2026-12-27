@@ -90,7 +90,7 @@ int main() {
     int t_cur, pwm;
 
     /* Default values */
-    int t_min = 40, t_max = 80, p_min = 40, p_max = 255, interval = 2;
+    int t_min = 40, t_max = 80, p_min = 40, p_max = 255, interval = 2, logging = 0;;
 
     /* Load Config from flat file */
     fp = fopen(CONFIG_PATH, "r");
@@ -111,6 +111,8 @@ int main() {
                 p_max = value;
             else if (sscanf(line, "INTERVAL=%d %c", &value, &extra) == 1)
                 interval = value;
+            else if (sscanf(line, "LOGGING=%d %c", &value, &extra) == 1)
+                logging = value;
         }
     
         fclose(fp);
@@ -150,6 +152,13 @@ int main() {
         interval = 2;
         fprintf(stderr, "Warning: Check %s.  INTERVAL out of range, using default INTERVAL of 2 seconds.\n", CONFIG_PATH);
     }
+
+    if ((logging != 0) && (logging != 1))
+    {
+        logging = 0;
+        fprintf(stderr, "Warning: Check %s. LOGGING must be 0 or 1; using default LOGGING of 0.\n", CONFIG_PATH);
+    }
+
 
     /* Find the Package Temp */
     char *temp_path = find_specific_temp_path("coretemp", "Package id 0");
@@ -208,9 +217,12 @@ int main() {
             fclose(fp);
         }
 
-        /* Immediate Journal Logging */
-        printf("Temp: %d C | PWM: %d\n", t_cur, pwm);
-        fflush(stdout);
+        /* Temperature Data Journal Logging */
+        if (logging)
+        {
+            printf("Temp: %d C | PWM: %d\n", t_cur, pwm);
+            fflush(stdout);
+        }
 
         sleep(interval);
     }
