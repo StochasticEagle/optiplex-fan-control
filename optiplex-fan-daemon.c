@@ -24,6 +24,13 @@
 #define ENABLE_DELL_SMBIOS  0x35A3    /* See README.md */
 
 /* Robustly find the hwmon directory for a specific driver name */
+static int make_hwmon_path(char *dst, size_t size, const char *name, const char *suffix)
+{
+    int n = snprintf(dst, size, "/sys/class/hwmon/%s%s", name, suffix);
+    
+    return n >= 0 && (size_t)n < size;
+}
+
 char* find_hwmon_by_name(const char* name)
 {
     static char path[256];
@@ -35,8 +42,8 @@ char* find_hwmon_by_name(const char* name)
     while ((entry = readdir(dir)) != NULL)
     {
         if (entry->d_name[0] == '.') continue;
-
-        snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);
+        if (!make_hwmon_path(path, sizeof(path), entry->d_name, "/name")) continue;
+        /*snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);*/
         FILE *f = fopen(path, "r");
         if (f)
         {
@@ -44,7 +51,7 @@ char* find_hwmon_by_name(const char* name)
             {
                 fclose(f);
                 closedir(dir);
-                snprintf(path, sizeof(path), "/sys/class/hwmon/%s", entry->d_name);
+                if (!make_hwmon_path(path, sizeof(path), entry->d_name, "")) continue;
                 return path;
             }
             fclose(f);
@@ -66,8 +73,8 @@ char* find_specific_temp_path(const char* driver_name, const char* target_label)
     while ((entry = readdir(dir)) != NULL)
     {
         if (entry->d_name[0] == '.') continue;
-
-        snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);
+        if (!make_hwmon_path(path, sizeof(path), entry->d_name, "/name")) continue;
+        /*snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);*/
         FILE *f = fopen(path, "r");
         if (f)
         {
@@ -76,14 +83,19 @@ char* find_specific_temp_path(const char* driver_name, const char* target_label)
                 fclose(f);
                 for (int i = 1; i <= 10; i++)
                 {
-                    snprintf(path, sizeof(path), "/sys/class/hwmon/%s/temp%d_label", entry->d_name, i);
+                    /*snprintf(path, sizeof(path), "/sys/class/hwmon/%s/temp%d_label", entry->d_name, i);*/
+                    int n = snprintf(path, sizeof(path), "/sys/class/hwmon/%s/temp%d_label", entry->d_name, i);
+                    if (n < 0 || (size_t)n >= sizeof(path)) continue;
+                    
                     FILE *fl = fopen(path, "r");
                     if (fl)
                     {
                         if (fgets(buffer, sizeof(buffer), fl) && strstr(buffer, target_label))
                         {
                             fclose(fl);
-                            snprintf(final_path, sizeof(final_path), "/sys/class/hwmon/%s/temp%d_input", entry->d_name, i);
+                            /*snprintf(final_path, sizeof(final_path), "/sys/class/hwmon/%s/temp%d_input", entry->d_name, i);*/
+                            int n = snprintf(final_path, sizeof(final_path), "/sys/class/hwmon/%s/temp%d_input", entry->d_name, i);
+                            if (n < 0 || (size_t)n >= sizeof(final_path)) continue;
                             closedir(dir);
                             return final_path;
                         }
