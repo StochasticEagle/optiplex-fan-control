@@ -84,7 +84,8 @@ make strip
 
 ## Dell SMBIOS Information
 
-Dell SMBIOS commands are used to switch between the Daemon and standard Dell SMBIOS control.  Credit for figuring this out goes to: 
+Dell SMBIOS commands are used to switch between the Daemon and standard Dell SMBIOS control.  Only a small subset, to enable or disable SMBIOS fan control, are used.  This program lacks a general Dell SMBIOS interface. <br>
+Credit for figuring this out goes to: 
 Andrew Paprocki, B. Rouille, Jonathan Buzzard, Tom Freudenberg, and Carlos Alberto Lopez Perez.
 
 https://brouille.tuxfamily.org/junk/fan.c <br>
