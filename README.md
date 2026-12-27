@@ -74,7 +74,7 @@ make strip
 
 This is used to switch between the Daemon and standard BIOS control. Allows fan control by bios or i8kctl utils.<br>
 This, and only this, program is under the GPLv2 license.  See `dell-bios-fan-control.c` for more info.
-Credit to: Tom TomFreudenberg and Carlos Alberto Lopez Perez 
+Credit to: Tom Freudenberg and Carlos Alberto Lopez Perez 
 
 https://github.com/TomFreudenberg/dell-bios-fan-control <br>
 https://github.com/clopez/dellfan
