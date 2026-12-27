@@ -13,6 +13,7 @@ Daemon and package code written with the grateful assistance of Gemini and ChatG
 * **Journal Integration:** Logging to `journalctl` for service errors.
 * **Journal Integration:** Optional real-time logging to `journalctl` for monitoring thermal performance.
 * **Linear Ramping:** Smooth PWM transitions to eliminate "fan chirping."
+* **PID Control:** Proportional-integral-derivative control option, balances noise and temperature.
 
 ### Usage
 The program installs as a systemd service and runs automatically on boot.
@@ -27,9 +28,11 @@ journalctl -u optiplex-fan -f
 ```
 
 #### Config File
+Settings are migrated upon installation and defaults used for new settings.
+Example config file below
 
 ```bash
-# Dell OptiPlex Fan Control Configuration ----------------------------------
+# Dell OptiPlex Fan Control Configuration -----------------------------------
 #
 # Temperature settings (degrees Celsius):
 #    T_MIN     Minimum temperature: 0 to 105 (default: 40)
@@ -41,9 +44,16 @@ journalctl -u optiplex-fan -f
 #    P_MIN below a certain value may not turn the fan. Verify with your fan.
 # Monitoring interval:
 #    INTERVAL  Temperature polling interval in seconds: 1 to 30 (default: 2)
+# Logging temperature data:
+#    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
+# Control Mode Settings:
+#    CONTROL_MODE    Boolean value: 0 for linear, 1 for PID loop.
+#    Kp    Proportional gain: 
+#    Ki    Integral gain: 
+#    Kd    Derivative gain: 
 #
 # Invalid values are automatically corrected to safe defaults.
-#---------------------------------------------------------------------------
+#----------------------------------------------------------------------------
 
 T_MIN=40
 T_MAX=80
@@ -51,6 +61,10 @@ P_MIN=40
 P_MAX=255
 INTERVAL=2
 LOGGING=0
+CONTROL_MODE=0
+Kp=1.0
+Ki=1.0
+Kd=1.0
 ```
 
 ## Caveats
