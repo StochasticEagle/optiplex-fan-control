@@ -48,7 +48,7 @@ Example config file below
 #    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
 # Control Mode Settings:
 #    CONTROL_MODE    Boolean value: 0 for linear, 1 for curved.
-#
+#    G               Gamma value for curvature: 10 to 30 (default: 22)
 # Invalid values are automatically corrected to safe defaults.
 #----------------------------------------------------------------------------
 
@@ -59,9 +59,7 @@ P_MAX=255
 INTERVAL=2
 LOGGING=0
 CONTROL_MODE=0
-Kp=1.0
-Ki=1.0
-Kd=1.0
+G = 22
 ```
 
 ## Caveats
