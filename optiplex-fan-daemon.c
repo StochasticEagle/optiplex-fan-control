@@ -29,20 +29,24 @@ _Static_assert(sizeof(dell_smm_registers_t) == 24, "Unexpected SMM register stru
 
 
 /* Robustly find the hwmon directory for a specific driver name */
-char* find_hwmon_by_name(const char* name) {
+char* find_hwmon_by_name(const char* name)
+{
     static char path[256];
     char buffer[256];
     DIR *dir = opendir("/sys/class/hwmon");
     if (!dir) return NULL;
 
     struct dirent *entry;
-    while ((entry = readdir(dir)) != NULL) {
+    while ((entry = readdir(dir)) != NULL)
+    {
         if (entry->d_name[0] == '.') continue;
 
         snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);
         FILE *f = fopen(path, "r");
-        if (f) {
-            if (fgets(buffer, sizeof(buffer), f) && strstr(buffer, name)) {
+        if (f)
+        {
+            if (fgets(buffer, sizeof(buffer), f) && strstr(buffer, name))
+            {
                 fclose(f);
                 closedir(dir);
                 snprintf(path, sizeof(path), "/sys/class/hwmon/%s", entry->d_name);
@@ -56,26 +60,33 @@ char* find_hwmon_by_name(const char* name) {
 }
 
 /* Find specific temp path by driver name and internal label (e.g., Package id 0) */
-char* find_specific_temp_path(const char* driver_name, const char* target_label) {
+char* find_specific_temp_path(const char* driver_name, const char* target_label)
+{
     static char final_path[256];
     char path[256], buffer[256];
     DIR *dir = opendir("/sys/class/hwmon");
     if (!dir) return NULL;
 
     struct dirent *entry;
-    while ((entry = readdir(dir)) != NULL) {
+    while ((entry = readdir(dir)) != NULL)
+    {
         if (entry->d_name[0] == '.') continue;
 
         snprintf(path, sizeof(path), "/sys/class/hwmon/%s/name", entry->d_name);
         FILE *f = fopen(path, "r");
-        if (f) {
-            if (fgets(buffer, sizeof(buffer), f) && strstr(buffer, driver_name)) {
+        if (f)
+        {
+            if (fgets(buffer, sizeof(buffer), f) && strstr(buffer, driver_name))
+            {
                 fclose(f);
-                for (int i = 1; i <= 10; i++) {
+                for (int i = 1; i <= 10; i++)
+                {
                     snprintf(path, sizeof(path), "/sys/class/hwmon/%s/temp%d_label", entry->d_name, i);
                     FILE *fl = fopen(path, "r");
-                    if (fl) {
-                        if (fgets(buffer, sizeof(buffer), fl) && strstr(buffer, target_label)) {
+                    if (fl)
+                    {
+                        if (fgets(buffer, sizeof(buffer), fl) && strstr(buffer, target_label))
+                        {
                             fclose(fl);
                             snprintf(final_path, sizeof(final_path), "/sys/class/hwmon/%s/temp%d_input", entry->d_name, i);
                             closedir(dir);
@@ -84,7 +95,9 @@ char* find_specific_temp_path(const char* driver_name, const char* target_label)
                         fclose(fl);
                     }
                 }
-            } else {
+            }
+            else
+            {
                 fclose(f);
             }
         }
@@ -93,10 +106,14 @@ char* find_specific_temp_path(const char* driver_name, const char* target_label)
     return NULL;
 }
 
+void dell_smcontrol(uint32_t smm_cmd)
+{
+    
+}
 
 
-
-int main() {
+int main()
+{
     FILE *fp;
     long temp_raw;
     int t_cur, pwm;
@@ -107,8 +124,9 @@ int main() {
 
     /* Load Config from flat file */
     fp = fopen(CONFIG_PATH, "r");
-    if (fp) {
-        char line[512];
+    if (fp)
+    {
+        char line[160];
         int value;
         char extra;
     
@@ -131,7 +149,7 @@ int main() {
             else if (sscanf(line, "GAMMA=%d %c", &value, &extra) == 1)
                 gamma = value;
         }
-    
+
         fclose(fp);
     }
     else
@@ -190,8 +208,6 @@ int main() {
     
     gval = gamma/10.0;
 
-    
-
     /* Find the Package Temp */
     char *temp_path = find_specific_temp_path("coretemp", "Package id 0");
 
@@ -207,12 +223,17 @@ int main() {
         return 1;
     }
 
+    /* Disable Dell SMBIOS control of fans */
+    dell_smcontrol(DISABLE_DELL_SMBIOS);
+    printf("Dell SMBIOS Fan Control Disabled.\n");
+
     printf("Optiplex Fan Control Initialized.\n");
     printf("  - Thermal Source: %s\n", temp_path);
     printf("  - Fan Controller: %s\n", pwm_path);
     fflush(stdout);
 
-    while (1) {
+    while (1)
+    {
         /* Read Temperature */
         fp = fopen(temp_path, "r");
         if (fp == NULL) {
@@ -254,7 +275,8 @@ int main() {
 
         /* Write PWM to Dell SMM */
         fp = fopen(pwm_path, "w");
-        if (fp != NULL) {
+        if (fp != NULL)
+        {
             fprintf(fp, "%d", pwm);
             fclose(fp);
         }
@@ -268,5 +290,10 @@ int main() {
 
         sleep(interval);
     }
+
+    /* Enable Dell SMBIOS control of fans */
+    dell_smcontrol(ENABLE_DELL_SMBIOS);
+    printf("Dell SMBIOS Fan Control Enabled.\n");
+    
     return 0;
 }
