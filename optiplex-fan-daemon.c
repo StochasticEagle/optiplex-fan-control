@@ -23,7 +23,7 @@
 
 typedef struct dell_smm_registers
 {
-    unsigned int eax, ebx, ecx, edx, esi, edi;
+    uint32_t eax, ebx, ecx, edx, esi, edi;
 } __attribute__ ((packed)) dell_smm_registers_t; 
 _Static_assert(sizeof(dell_smm_registers_t) == 24, "Unexpected SMM register struct size");
 
