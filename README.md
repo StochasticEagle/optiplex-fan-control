@@ -80,12 +80,14 @@ make strip
 
 ## Dell SMBIOS Information
 
-This is used to switch between the Daemon and standard Dell SMBIOS control.<br>
-Credit for figuring this out goes to: Tom Freudenberg, Carlos Alberto Lopez Perez, B. Rouille, Andrew Paprocki, and Jonathan Buzzard.
+Dell SMBIOS commands are used to switch between the Daemon and standard Dell SMBIOS control.  Credit for figuring this out goes to: 
+Andrew Paprocki, B. Rouille, Jonathan Buzzard, Tom Freudenberg, and Carlos Alberto Lopez Perez.
 
-https://github.com/TomFreudenberg/dell-bios-fan-control <br>
-https://github.com/clopez/dellfan <br>
 https://brouille.tuxfamily.org/junk/fan.c <br>
+https://github.com/clopez/dellfan <br>
+https://github.com/TomFreudenberg/dell-bios-fan-control <br>
+https://github.com/vitorafsr/i8kutils <br>
+
 
 | Command | Function | Arguments / Notes |
 |---|---|---|
@@ -116,7 +118,6 @@ https://brouille.tuxfamily.org/junk/fan.c <br>
 | `0xfea3` | Check SMBIOS version | 1 argument |
 | `0xffa3` | Check SMBIOS interface | Returns `"DELLDIAG"` |
 
-Command reference credited to Andrew Paprocki.
 
 NBSVC subcommands (`0x12a3`):
 
