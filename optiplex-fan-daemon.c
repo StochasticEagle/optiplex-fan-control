@@ -103,6 +103,7 @@ char* find_specific_temp_path(const char* driver_name, const char* target_label)
 
 int dell_smcontrol(const uint32_t smm_cmd)
 {
+    uint16_t ax_result;
     uint32_t eax_result;
     int retval;
 
