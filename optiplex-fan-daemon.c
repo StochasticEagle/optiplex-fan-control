@@ -96,20 +96,65 @@ int main() {
     fp = fopen(CONFIG_PATH, "r");
     if (fp) {
         char line[512];
-        while (fgets(line, sizeof(line), fp)) {
-            if (sscanf(line, "T_MIN=%d", &t_min)) continue;
-            if (sscanf(line, "T_MAX=%d", &t_max)) continue;
-            if (sscanf(line, "P_MIN=%d", &p_min)) continue;
-            if (sscanf(line, "P_MAX=%d", &p_max)) continue;
-            if (sscanf(line, "INTERVAL=%d", &interval)) continue;
+        int value;
+        char extra;
+    
+        while (fgets(line, sizeof(line), fp))
+        {
+            if (sscanf(line, "T_MIN=%d %c", &value, &extra) == 1)
+                t_min = value;
+            else if (sscanf(line, "T_MAX=%d %c", &value, &extra) == 1)
+                t_max = value;
+            else if (sscanf(line, "P_MIN=%d %c", &value, &extra) == 1)
+                p_min = value;
+            else if (sscanf(line, "P_MAX=%d %c", &value, &extra) == 1)
+                p_max = value;
+            else if (sscanf(line, "INTERVAL=%d %c", &value, &extra) == 1)
+                interval = value;
         }
+    
         fclose(fp);
     }
+    else
+    {
+        fprintf(stderr, "ERROR: Config file %s could not be opened.  Using default values.\n", CONFIG_PATH);
+    }
 
-    /* 1. Find the Package Temp */
+    /* Validate config file values */
+    if ((t_min < 0) || (t_min > 105))
+    {
+        t_min = 40;
+        fprintf(stderr, "Warning: Check %s.  T_MIN out of range, using default T_MIN of 40 °C.\n", CONFIG_PATH);
+    }
+
+    if ((t_max > 105) || (t_max <= t_min))
+    {
+        t_max = (t_min < 80 ) ? 80 : t_min + 1;
+        fprintf(stderr, "Warning: Check %s.  T_MAX out of range, using T_MAX of %d °C.\n", CONFIG_PATH, t_max);
+    }
+
+    if ((p_min < 0) || (p_min > 255))
+    {
+        p_min = 40;
+        fprintf(stderr, "Warning: Check %s.  P_MIN out of range, using default P_MIN of 40.\n", CONFIG_PATH);
+    }
+    
+    if ((p_max < p_min) || (p_max > 255))
+    {
+        p_max = 255;
+        fprintf(stderr, "Warning: Check %s.  P_MAX out of range, using default P_MAX of 255.\n", CONFIG_PATH);
+    }
+
+    if ((interval < 1) || (interval > 30))
+    {
+        interval = 2;
+        fprintf(stderr, "Warning: Check %s.  INTERVAL out of range, using default INTERVAL of 2 seconds.\n", CONFIG_PATH);
+    }
+
+    /* Find the Package Temp */
     char *temp_path = find_specific_temp_path("coretemp", "Package id 0");
 
-    /* 2. Find the Dell PWM */
+    /* Find the Dell PWM */
     char *dell_base = find_hwmon_by_name("dell_smm");
     char pwm_path[256];
     if (dell_base) {
@@ -143,11 +188,6 @@ int main() {
         t_cur = (int)(temp_raw / 1000);
 
         /* Calculate Linear PWM */
-        if (t_max <= t_min)
-        {
-            t_max = t_min + 1;
-        }
-            
         if (t_cur <= t_min)
         {
             pwm = p_min;
