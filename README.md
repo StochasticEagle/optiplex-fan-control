@@ -47,10 +47,7 @@ Example config file below
 # Logging temperature data:
 #    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
 # Control Mode Settings:
-#    CONTROL_MODE    Boolean value: 0 for linear, 1 for PID loop.
-#    Kp    Proportional gain: 
-#    Ki    Integral gain: 
-#    Kd    Derivative gain: 
+#    CONTROL_MODE    Boolean value: 0 for linear, 1 for curved.
 #
 # Invalid values are automatically corrected to safe defaults.
 #----------------------------------------------------------------------------
