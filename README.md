@@ -1,4 +1,4 @@
-# OptiPlex Linear Fan Control Service
+# OptiPlex Fan Control Service
 
 #### A userspace utility for controlling Dell OptiPlex CPU fans based on temperature
 
