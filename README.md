@@ -53,6 +53,11 @@ INTERVAL=2
 LOGGING=0
 ```
 
+## Caveats
+
+* KDE Power Management: On some distros, KDE may override thermal profiles. Disable automatic idle power save (which sticks the PC into permanent powersave).  In KDE Plasma 6 this can be done in `System Settings` -> `Power Management` -> `Other Settings` -> `Switch to power profile`: set to `Leave unchanged`.
+* i8kctl can conflict with this program, remove it prior to installing or running.
+  
 
 ## dell-bios-fan-control
 
@@ -63,12 +68,7 @@ Credit to: Tom TomFreudenberg and Carlos Alberto Lopez Perez
 https://github.com/TomFreudenberg/dell-bios-fan-control <br>
 https://github.com/clopez/dellfan
 
-### Usage
+### dell-bios-fan-control Usage
 
 This program is included and used by the `optiplex-fan.service` automatically and is not intended to be manually called.
 The BIOS of some Dell PCs (9560 laptops, ...) will override the speed you set unless you disable the BIOS control.
-
-## Caveats
-
-* KDE Power Management: On some distros, KDE may override thermal profiles. Disable automatic idle power save (which sticks the PC into permanent powersave).  In KDE Plasma 6 this can be done in `System Settings` -> `Power Management` -> `Other Settings` -> `Switch to power profile`: set to `Leave unchanged`.
-* i8kctl can conflict with this program, remove it prior to installing or running.
