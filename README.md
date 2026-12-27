@@ -10,7 +10,7 @@ Daemon and package code written with the grateful assistance of Gemini.
 
 ### Key Features
 * **Auto-Discovery:** Automatically locates `coretemp` and `dell_smm` sensors by hardware label, making it resistant to kernel load-order changes.
-* **Journal Integration:** Real-time logging to `journalctl` for monitoring thermal performance.
+* **Journal Integration:** Logging to `journalctl` for service errors.
 * **Linear Ramping:** Smooth PWM transitions to eliminate "fan chirping."
 
 ### Usage
@@ -38,14 +38,9 @@ https://github.com/clopez/dellfan
 ### Usage
 
 This program is included and used by the `optiplex-fan.service` automatically and is not intended to be manually called.
-
+The BIOS of some Dell PCs (9560 laptops, ...) will override the speed you set unless you disable the BIOS control.
 
 ## Caveats
 
-* The BIOS of some newer Dell laptops (9560, ...) will override the speed you set unless you disable the BIOS control.
-
-* This tool allows to enable or disable bios control of fans to use i8kmon instead
-
-* Driver Dependency: Requires the `dell-smm-hwmon` kernel module to be loaded.
-
 * KDE Power Management: On some distros, KDE may override thermal profiles. Disable automatic idle power save (which sticks the PC into permanent powersave).  In KDE Plasma 6 this can be done in `System Settings` -> `Power Management` -> `Other Settings` -> `Switch to power profile`: set to `Leave unchanged`.
+* i8kctl can conflict with this program, remove it prior to installing or running.
