@@ -11,6 +11,7 @@ Daemon and package code written with the grateful assistance of Gemini.
 ### Key Features
 * **Auto-Discovery:** Automatically locates `coretemp` and `dell_smm` sensors by hardware label, making it resistant to kernel load-order changes.
 * **Journal Integration:** Logging to `journalctl` for service errors.
+* **Journal Integration:** Optional real-time logging to `journalctl` for monitoring thermal performance.
 * **Linear Ramping:** Smooth PWM transitions to eliminate "fan chirping."
 
 ### Usage
@@ -23,6 +24,33 @@ Standard system service calls:
 ```bash
 sudo systemctl status optiplex-fan
 journalctl -u optiplex-fan -f
+```
+
+#### Config File
+
+```bash
+# Dell OptiPlex Fan Control Configuration
+# Temperature settings (degrees Celsius):
+#    T_MIN     Minimum temperature: 0 to 105 (default: 40)
+#    T_MAX     Maximum temperature: T_MIN+1 to 105 (default: 80)
+# Fan PWM settings (0-255, 255 = 100%):
+#    P_MIN     Minimum fan speed: 0 to 255 (default: 40)
+#    P_MAX     Maximum fan speed: P_MIN to 255 (default: 255)
+#
+#    P_MIN below a certain value may not turn the fan. Verify with your fan.
+# Monitoring interval:
+#    INTERVAL  Temperature polling interval in seconds: 1 to 30 (default: 2)
+# Logging temperature data:
+#    LOGGING   Boolean value: 0 for off, 1 for on.  Logs after INTERVAL time.
+# Invalid values are automatically corrected to safe defaults.
+#--------------------------------------------------
+
+T_MIN=40
+T_MAX=80
+P_MIN=40
+P_MAX=255
+INTERVAL=2
+LOGGING=0
 ```
 
 
